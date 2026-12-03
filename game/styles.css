@@ -1,0 +1,182 @@
+/* styles.css — WORDTHIEF look & motion. Heist-vault theme: deep navy,
+   gold trim, cream letter tiles. No web fonts or images (offline-safe). */
+:root{
+  --bg:#0d1226; --bg2:#141b3d; --panel:#1a2247; --panel2:#232d5e;
+  --ink:#f4ecd8; --muted:#a9b2d8; --gold:#f5c542; --gold2:#ffdf8a;
+  --you:#2dd4bf; --rival:#fb7185; --tile:#fdf6e3; --tile-ink:#2b2118;
+  --good:#4ade80; --bad:#f87171; --radius:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 50% -10%,#26306b 0%,var(--bg) 55%) fixed,var(--bg);
+  color:var(--ink); min-height:100vh;
+}
+.app{max-width:1240px;margin:0 auto;padding:10px 14px 14px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px;line-height:1}
+.logo .gold{color:var(--gold)}
+.logo small{display:block;font-size:11px;letter-spacing:3px;color:var(--muted);font-weight:700;margin-top:3px}
+.race{flex:1;min-width:280px}
+.race-row{display:flex;align-items:center;gap:8px;margin:3px 0}
+.race-row .who{width:86px;font-weight:800;font-size:13px;letter-spacing:1px}
+.race-row .who.you{color:var(--you)} .race-row .who.rival{color:var(--rival);text-align:right}
+.bar{flex:1;height:16px;background:#0a0e22;border:1px solid #39427a;border-radius:99px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;width:0%;border-radius:99px;transition:width .7s cubic-bezier(.22,1,.36,1)}
+.bar.you i{background:linear-gradient(90deg,#0d9488,var(--you))}
+.bar.rival i{background:linear-gradient(90deg,#be123c,var(--rival))}
+.race-row .score{width:64px;font-weight:900;font-size:17px}
+.race-row .score.you{color:var(--you)} .race-row .score.rival{color:var(--rival);text-align:right}
+.race .target{text-align:center;font-size:11px;color:var(--muted);letter-spacing:2px;font-weight:700}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--panel);border:1px solid #39427a;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.5px}
+.badge.gold{border-color:var(--gold);color:var(--gold2)}
+.badge .flame{color:#fb923c}
+
+/* ---------- rules strip ---------- */
+.rules{margin:10px 0;background:linear-gradient(90deg,rgba(245,197,66,.14),rgba(245,197,66,.05));
+  border:1px solid rgba(245,197,66,.55);border-radius:var(--radius);padding:8px 14px;
+  font-size:14.5px;line-height:1.45;text-align:center}
+.rules b{color:var(--gold2)}
+.rules .steal-word{color:var(--gold);font-weight:900;letter-spacing:1px}
+
+/* ---------- board ---------- */
+.board{display:grid;grid-template-columns:250px 1fr 250px;gap:12px;align-items:stretch}
+.column{background:var(--panel);border:1px solid #39427a;border-radius:var(--radius);padding:10px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.column h3{margin:0 0 8px;font-size:13px;letter-spacing:2px;display:flex;justify-content:space-between;align-items:baseline}
+.column.you h3{color:var(--you)} .column.rival h3{color:var(--rival)}
+.column h3 .pts{font-size:18px}
+.wordlist{display:flex;flex-direction:column;gap:6px;overflow-y:auto;max-height:262px;padding-right:2px}
+.wordlist::-webkit-scrollbar{width:6px}.wordlist::-webkit-scrollbar-thumb{background:#39427a;border-radius:3px}
+.card{display:flex;justify-content:space-between;align-items:center;background:var(--panel2);
+  border:1px solid #39427a;border-radius:10px;padding:6px 10px;font-weight:800;letter-spacing:1.5px;font-size:15px;
+  animation:cardIn .35s cubic-bezier(.22,1,.36,1)}
+.card .p{color:var(--gold2);font-size:13px}
+.card .from{display:block;font-size:10px;color:var(--muted);letter-spacing:.5px;font-weight:700}
+.card.stolen{border-color:var(--gold)}
+.card.stealable{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(245,197,66,.45);animation:pulseGold 1.4s ease-in-out infinite}
+.card .tag{background:var(--gold);color:#3a2a00;font-size:9.5px;font-weight:900;border-radius:99px;padding:2px 7px;letter-spacing:1px}
+@keyframes cardIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 1px var(--gold),0 0 8px rgba(245,197,66,.35)}50%{box-shadow:0 0 0 1px var(--gold),0 0 20px rgba(245,197,66,.75)}}
+.empty-note{color:var(--muted);font-size:12.5px;text-align:center;padding:14px 6px;line-height:1.5}
+
+/* ---------- pool ---------- */
+.center{display:flex;flex-direction:column;gap:10px}
+.pool-wrap{background:var(--panel);border:1px solid #39427a;border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);flex:1}
+.pool-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pool-head .label{font-size:13px;letter-spacing:2px;font-weight:800;color:var(--muted)}
+.deck-count{font-size:12px;color:var(--muted);font-weight:700}
+.deck-count b{color:var(--ink)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:118px;align-content:flex-start}
+.tile{width:46px;height:54px;border-radius:10px;background:linear-gradient(160deg,#fffdf4,var(--tile));
+  color:var(--tile-ink);display:flex;align-items:center;justify-content:center;position:relative;
+  font-size:26px;font-weight:900;box-shadow:0 3px 0 #cbbd8f,0 6px 14px rgba(0,0,0,.35);
+  cursor:pointer;user-select:none;transition:transform .15s,box-shadow .15s;perspective:400px}
+.tile small{position:absolute;right:5px;bottom:3px;font-size:10px;font-weight:800;color:#8a7a4d}
+.tile:hover{transform:translateY(-3px)}
+.tile.used{transform:translateY(-6px) scale(1.06);box-shadow:0 0 0 3px var(--gold),0 8px 18px rgba(0,0,0,.4);background:linear-gradient(160deg,#fff7d6,#ffe9a8)}
+.tile.flip{animation:flipIn .45s cubic-bezier(.22,1,.36,1)}
+@keyframes flipIn{0%{transform:rotateY(90deg) scale(.8);opacity:0}60%{transform:rotateY(-12deg) scale(1.05);opacity:1}100%{transform:rotateY(0) scale(1)}}
+.pool-empty{color:var(--muted);font-size:13px;text-align:center;width:100%;padding-top:34px}
+
+/* ---------- controls ---------- */
+.controls{background:var(--panel);border:1px solid #39427a;border-radius:var(--radius);padding:10px 12px;box-shadow:var(--shadow)}
+.turn-line{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;letter-spacing:.5px;margin-bottom:8px}
+.turn-line .turn.you{color:var(--you)} .turn-line .turn.rival{color:var(--rival)}
+.turn-line .streak{color:#fb923c}
+.input-row{display:flex;gap:8px;flex-wrap:wrap}
+#wordInput{flex:1;min-width:180px;background:#0a0e22;border:2px solid #39427a;border-radius:10px;color:var(--ink);
+  font-size:20px;font-weight:800;letter-spacing:3px;text-transform:uppercase;padding:9px 12px;outline:none}
+#wordInput:focus{border-color:var(--gold)}
+#wordInput.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+button{font:inherit;font-weight:900;letter-spacing:.5px;border-radius:10px;border:1px solid #39427a;
+  background:var(--panel2);color:var(--ink);padding:9px 16px;cursor:pointer;transition:transform .1s,filter .15s}
+button:hover:not(:disabled){filter:brightness(1.2)}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3a2a00;border-color:#b98a1d;box-shadow:0 4px 14px rgba(245,197,66,.35)}
+button.primary.steal-mode{background:linear-gradient(180deg,#fda4af,#fb7185);color:#3d0a14;border-color:#be123c}
+.feedback{min-height:26px;margin-top:8px;font-size:15px;font-weight:800;text-align:center}
+.feedback.good{color:var(--good)} .feedback.bad{color:var(--bad)} .feedback.gold{color:var(--gold2)}
+.menu-row{display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.menu-row button{padding:6px 12px;font-size:13px}
+select{font:inherit;font-weight:800;background:var(--panel2);color:var(--ink);border:1px solid #39427a;border-radius:10px;padding:6px 8px}
+
+/* floating score popups + steal banner */
+.popup{position:fixed;font-weight:900;font-size:26px;color:var(--gold2);text-shadow:0 2px 10px rgba(0,0,0,.6);
+  pointer-events:none;animation:floatUp 1.4s ease-out forwards;z-index:60}
+.popup.neg{color:var(--rival)}
+@keyframes floatUp{0%{opacity:0;transform:translateY(8px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.1)}100%{opacity:0;transform:translateY(-64px) scale(1)}}
+.steal-banner{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);z-index:70;text-align:center;
+  background:linear-gradient(180deg,#3a2a00,#241a00);border:2px solid var(--gold);border-radius:16px;
+  padding:16px 30px;box-shadow:0 18px 50px rgba(0,0,0,.6);animation:bannerIn .4s cubic-bezier(.22,1,.36,1)}
+.steal-banner .big{font-size:30px;font-weight:900;color:var(--gold2);letter-spacing:2px}
+.steal-banner .detail{font-size:16px;font-weight:800;margin-top:4px}
+.steal-banner .detail .arr{color:var(--gold)}
+@keyframes bannerIn{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+/* ---------- overlays ---------- */
+.overlay{position:fixed;inset:0;background:rgba(5,8,20,.78);display:flex;align-items:center;justify-content:center;z-index:80;padding:16px}
+.overlay[hidden]{display:none}
+.sheet{background:var(--bg2);border:1px solid #39427a;border-radius:18px;max-width:640px;width:100%;
+  padding:22px 26px;box-shadow:var(--shadow);max-height:92vh;overflow-y:auto}
+.sheet h2{margin:0 0 10px;font-size:24px;letter-spacing:1px}
+.sheet h2 .gold{color:var(--gold)}
+.sheet p,.sheet li{font-size:14.5px;line-height:1.55;color:#e8e2cf}
+.sheet .ex{background:#0a0e22;border:1px solid #39427a;border-radius:10px;padding:10px 14px;font-weight:800;letter-spacing:1px;text-align:center}
+.sheet .ex .arr{color:var(--gold)}
+.sheet table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+.sheet td,.sheet th{border-bottom:1px solid #39427a;padding:5px 6px;text-align:left}
+.sheet .close-row{text-align:center;margin-top:14px}
+.win-title{font-size:34px;font-weight:900;text-align:center;letter-spacing:2px}
+.win-title .gold{color:var(--gold)}
+.win-score{text-align:center;font-size:20px;font-weight:900;margin:6px 0}
+.win-score .you{color:var(--you)} .win-score .rival{color:var(--rival)}
+.win-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.win-stats .stat{background:var(--panel);border:1px solid #39427a;border-radius:12px;padding:8px 14px;text-align:center;min-width:110px}
+.win-stats .stat b{display:block;font-size:19px;color:var(--gold2)}
+.win-stats .stat span{font-size:11px;color:var(--muted);letter-spacing:1px;font-weight:700}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:75}
+.confetti i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+.stats-line{text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
+
+/* ---------- short viewports (e.g. 1280x480): keep everything on screen ---------- */
+@media (max-height:560px){
+  .app{padding:6px 14px 8px}
+  .logo{font-size:23px}
+  .logo small{font-size:9.5px;margin-top:1px}
+  .bar{height:12px}
+  .race-row .score{font-size:15px}
+  .rules{margin:6px 0;padding:5px 12px;font-size:13px;line-height:1.35}
+  .column{padding:8px}
+  .wordlist{max-height:196px}
+  .card{padding:4px 9px;font-size:14px}
+  .pool-wrap{padding:9px}
+  .pool{min-height:84px;gap:6px}
+  .tile{width:42px;height:50px;font-size:23px}
+  .controls{padding:8px 12px}
+  #wordInput{font-size:17px;padding:7px 12px}
+  button{padding:7px 14px}
+  .feedback{min-height:21px;margin-top:5px;font-size:14px}
+  .stats-line{margin-top:5px}
+  footer{display:none}
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:920px){
+  .board{grid-template-columns:1fr 1fr}
+  .center{grid-column:1/-1;order:-1}
+  .wordlist{max-height:150px}
+  .logo{font-size:24px}
+}
+@media (max-width:560px){
+  .board{grid-template-columns:1fr}
+  .tile{width:40px;height:48px;font-size:22px}
+}

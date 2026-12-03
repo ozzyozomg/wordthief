@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDTHIEF — steal words, win the heist</title>
+<meta name="description" content="WORDTHIEF: a fast word game where you race a rival to claim words from flipping letter tiles — and steal their words by adding letters and rearranging them. First to 100 wins.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">WORD<span class="gold">THIEF</span><small>STEAL WORDS · WIN THE HEIST</small></div>
+    <div class="race" aria-label="Score race to 100">
+      <div class="race-row"><span class="who you">YOU</span><div class="bar you"><i id="barYou"></i></div><span class="score you" id="scoreYou">0</span></div>
+      <div class="target">FIRST TO 100 WINS THE HEIST</div>
+      <div class="race-row"><span class="who rival">RIVAL</span><div class="bar rival"><i id="barRival"></i></div><span class="score rival" id="scoreRival">0</span></div>
+    </div>
+    <div class="badges">
+      <span class="badge gold" id="levelBadge">Sneaky Rival</span>
+      <span class="badge" id="streakBadge" title="Daily Heist streak"><span class="flame">🔥</span> <span id="dailyStreak">0</span>-day streak</span>
+      <span class="badge" id="modeBadge" hidden>Daily Heist</span>
+    </div>
+  </header>
+
+  <div class="rules">
+    Tiles flip into the pool. <b>Claim</b> a word from the pool letters — or <span class="steal-word">STEAL</span> a rival word:
+    add pool letters &amp; rearrange it into a <b>longer</b> word (CAT + R → CART). Longer words &amp; rare letters score more. <b>First to 100 wins.</b>
+  </div>
+
+  <div class="board">
+    <section class="column you" aria-label="Your words">
+      <h3>YOUR LOOT <span class="pts" id="ptsYou">0</span></h3>
+      <div class="wordlist" id="wordsYou"></div>
+    </section>
+
+    <div class="center">
+      <section class="pool-wrap" aria-label="Letter pool">
+        <div class="pool-head">
+          <span class="label">LETTER POOL — CLICK TILES OR TYPE</span>
+          <span class="deck-count">Deck: <b id="deckCount">98</b> tiles left</span>
+        </div>
+        <div class="pool" id="pool"></div>
+      </section>
+
+      <section class="controls" aria-label="Controls">
+        <div class="turn-line">
+          <span class="turn you" id="turnLine">Your move</span>
+          <span class="streak" id="streakLine"></span>
+        </div>
+        <div class="input-row">
+          <input id="wordInput" type="text" maxlength="12" autocomplete="off" autocapitalize="characters"
+                 spellcheck="false" placeholder="TYPE A WORD…" aria-label="Type a word">
+          <button id="claimBtn" class="primary">Claim word</button>
+          <button id="passBtn" title="Flip extra tiles and pass the turn">Pass + flip</button>
+          <button id="hintBtn" title="Show one possible move">Hint (3)</button>
+        </div>
+        <div class="feedback" id="feedback" role="status"></div>
+        <div class="menu-row">
+          <button id="newBtn">New game</button>
+          <button id="dailyBtn">Daily Heist</button>
+          <select id="levelSelect" aria-label="Rival level">
+            <option value="rookie">Rookie Rival</option>
+            <option value="sneaky">Sneaky Rival</option>
+            <option value="master">Master Thief</option>
+          </select>
+          <button id="helpBtn">How to play</button>
+          <button id="muteBtn" aria-label="Toggle sound">Sound: on</button>
+        </div>
+        <div class="stats-line" id="statsLine"></div>
+      </section>
+    </div>
+
+    <section class="column rival" aria-label="Rival words">
+      <h3>RIVAL LOOT <span class="pts" id="ptsRival">0</span></h3>
+      <div class="wordlist" id="wordsRival"></div>
+    </section>
+  </div>
+
+  <footer>WORDTHIEF runs fully offline. Dictionary: 35,000+ verified word forms. Progress is saved on this device only.</footer>
+</div>
+
+<div class="overlay" id="helpOverlay" hidden>
+  <div class="sheet" role="dialog" aria-label="How to play">
+    <h2>How to play <span class="gold">WORDTHIEF</span></h2>
+    <p>You and a rival thief are looting the same vault of letters. Tiles flip into a shared pool, one each turn. <b>First to 100 points wins the heist.</b></p>
+    <p><b>1 · Claim.</b> Type (or click) a word of 3+ letters using only pool tiles. It moves to your loot and scores.</p>
+    <p><b>2 · Steal — the twist.</b> Take a word from your rival's loot, add at least one pool letter, and rearrange everything into a <b>longer</b> real word. The word becomes yours, the rival loses its points, and you score the new, bigger word.</p>
+    <div class="ex">Rival has <span style="color:var(--rival)">CAT</span> · pool shows <span style="color:var(--gold2)">R</span> · you play <span style="color:var(--you)">CART</span> <span class="arr">→</span> stolen! You +7, rival −4</div>
+    <p><b>3 · Score.</b> Longer words pay much more, rare letters (J, Q, X, Z…) add bonus points, and scoring on consecutive turns builds a streak bonus. Steals swing the race twice — your gain plus their loss.</p>
+    <table>
+      <tr><th>Word length</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10+</th></tr>
+      <tr><td>Base points</td><td>3</td><td>6</td><td>10</td><td>15</td><td>21</td><td>28</td><td>36</td><td>45+</td></tr>
+    </table>
+    <p><b>4 · Pass</b> flips extra tiles but hands the rival first pick. <b>Hints</b> (3 per game) reveal one possible move — gold-glowing rival words can be stolen right now.</p>
+    <p><b>5 · Levels &amp; Daily Heist.</b> Beat the Rookie to unlock the Sneaky Rival, then the Master Thief. The Daily Heist deals everyone the same deck each day — keep your streak alive.</p>
+    <p>Controls: type letters and press <b>Enter</b>, or click pool tiles to build a word. <b>Esc</b> clears. The button turns red when your word would steal.</p>
+    <div class="close-row"><button class="primary" id="helpClose">Got it — play</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="winOverlay" hidden>
+  <div class="sheet" role="dialog" aria-label="Game over">
+    <div class="win-title" id="winTitle">HEIST <span class="gold">COMPLETE!</span></div>
+    <div class="win-score" id="winScore"></div>
+    <div class="win-stats" id="winStats"></div>
+    <p id="winNote" style="text-align:center"></p>
+    <div class="close-row">
+      <button class="primary" id="againBtn">Play again</button>
+      <button id="winDailyBtn">Daily Heist</button>
+      <button id="winClose">Admire the loot</button>
+    </div>
+  </div>
+</div>
+
+<div class="confetti" id="confetti" hidden></div>
+<div id="bannerHost"></div>
+
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="audio.js"></script>
+<script src="storage.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
