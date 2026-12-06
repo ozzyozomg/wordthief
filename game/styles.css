@@ -155,18 +155,71 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
   .bar{height:12px}
   .race-row .score{font-size:15px}
   .rules{margin:6px 0;padding:5px 12px;font-size:13px;line-height:1.35}
+  .coach{margin:0 0 6px;padding:5px 12px;font-size:13px}
+  .preview{min-height:19px;margin-top:4px;font-size:13px}
   .column{padding:8px}
-  .wordlist{max-height:196px}
+  .wordlist{max-height:210px;gap:5px}
   .card{padding:4px 9px;font-size:14px}
-  .pool-wrap{padding:9px}
-  .pool{min-height:84px;gap:6px}
-  .tile{width:42px;height:50px;font-size:23px}
-  .controls{padding:8px 12px}
-  #wordInput{font-size:17px;padding:7px 12px}
-  button{padding:7px 14px}
-  .feedback{min-height:21px;margin-top:5px;font-size:14px}
+  .card .gloss{display:inline;margin-left:7px;font-size:11px}
+  .card .from{display:inline;margin-left:7px}
+  .pool-wrap{padding:8px}
+  .pool-head{margin-bottom:6px}
+  .pool{min-height:56px;gap:6px}
+  .tile{width:40px;height:46px;font-size:22px}
+  .controls{padding:7px 12px}
+  .turn-line{margin-bottom:5px}
+  #wordInput{font-size:17px;padding:6px 12px}
+  button{padding:6px 13px}
+  .feedback{min-height:20px;margin-top:4px;font-size:13.5px}
+  .menu-row{margin-top:3px}
+  .menu-row button{padding:5px 10px;font-size:12.5px}
   .stats-line{margin-top:5px}
   footer{display:none}
+}
+
+/* ---------- v2: coach, preview, learning, race tension ---------- */
+.badge.learn{border-color:#2dd4bf;color:#99f6e4}
+.race .target.matchpoint{color:var(--gold2);animation:pulseGold 1.2s ease-in-out infinite}
+.coach{margin:0 0 10px;background:linear-gradient(90deg,rgba(45,212,191,.16),rgba(45,212,191,.05));
+  border:1px solid rgba(45,212,191,.6);border-radius:var(--radius);padding:8px 14px;
+  font-size:14.5px;font-weight:800;line-height:1.45;text-align:center;color:#ccfbf1}
+.coach b{color:#5eead4}
+.coach .step{display:inline-block;background:#0f766e;color:#ecfdf5;border-radius:99px;
+  padding:1px 9px;margin-right:6px;font-size:12px;letter-spacing:1px}
+.coach.steal-now{background:linear-gradient(90deg,rgba(245,197,66,.2),rgba(245,197,66,.06));
+  border-color:var(--gold);color:var(--gold2)}
+.coach.steal-now .step{background:#b98a1d;color:#fff7d6}
+.preview{min-height:24px;margin-top:8px;font-size:14.5px;font-weight:800;text-align:center;color:var(--muted)}
+.preview .pv-steal{color:#fda4af}
+.preview .pv-claim{color:var(--good)}
+.preview .pv-swing{background:var(--gold);color:#3a2a00;border-radius:99px;padding:1px 10px;margin-left:6px}
+.preview .pv-gloss{color:#5eead4}
+.card .gloss{display:block;font-size:11px;color:#5eead4;letter-spacing:.5px;font-weight:700}
+.card .tag.best{background:linear-gradient(180deg,#fda4af,#fb7185);color:#3d0a14;font-size:10.5px}
+.card.just-stolen{animation:stealShake .5s ease-in-out,cardIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes stealShake{0%,100%{transform:none}20%{transform:translateX(-5px) rotate(-1deg)}45%{transform:translateX(5px) rotate(1deg)}70%{transform:translateX(-3px)}}
+.learned-review{margin:10px 0;text-align:center}
+.learned-review .lr-title{font-size:12px;letter-spacing:2px;font-weight:900;color:#5eead4;margin-bottom:6px}
+.learned-review .lr-words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.learned-review .lr-word{background:var(--panel);border:1px solid #2dd4bf;border-radius:99px;
+  padding:3px 11px;font-size:13px;font-weight:800}
+.learned-review .lr-word span{color:#5eead4;font-weight:700}
+.steal-banner .gloss-line{font-size:14px;font-weight:800;color:#5eead4;margin-top:3px}
+.popup.big{font-size:34px}
+/* screenshot staging: freeze motion so stills show settled state */
+body.staged .bar i,body.staged .tile{transition:none}
+body.staged .steal-banner,body.staged .card,body.staged .tile.flip{animation:none}
+@media (max-height:560px){
+  .rules{margin:4px 0}
+  .card .gloss{display:inline;margin-left:7px}
+  .card .from{display:inline;margin-left:7px}
+  .sheet{padding:14px 20px}
+  .sheet h2{font-size:20px;margin-bottom:6px}
+  .sheet p,.sheet li{font-size:13px;line-height:1.4;margin:6px 0}
+  .sheet .ex{padding:7px 10px}
+  .app{padding-top:4px}
+  .board{gap:9px}
+  .stats-line{font-size:11.5px;margin-top:3px}
 }
 
 /* ---------- responsive ---------- */
@@ -177,6 +230,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:8px}
   .logo{font-size:24px}
 }
 @media (max-width:560px){
-  .board{grid-template-columns:1fr}
-  .tile{width:40px;height:48px;font-size:22px}
+  .board{grid-template-columns:1fr 1fr}
+  .center{grid-column:1/-1;order:-1}
+  .column{padding:8px}
+  .card{font-size:13px;padding:5px 8px;letter-spacing:1px}
+  .card .tag{font-size:8.5px;padding:2px 5px}
+  .tile{width:38px;height:46px;font-size:21px}
+  .pool{gap:6px;min-height:96px}
+  .controls{position:sticky;bottom:8px;z-index:30}
+  #wordInput{min-width:140px;font-size:17px}
+  .coach{font-size:13.5px}
+  .rules{font-size:13px}
 }

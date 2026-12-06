@@ -13,7 +13,8 @@
   var TARGET_SCORE = 100;
   var MIN_WORD = 3;
   var MAX_WORD = 12;
-  var START_FLIP = 6;      // tiles flipped before the first turn
+  var START_FLIP = 8;      // tiles flipped before the first turn
+  var OPENING_MAX_POOL = 12; // keep flipping until the first move is playable
   var TURN_FLIP = 1;       // tiles flipped at the start of each turn
   var PASS_FLIP = 1;       // extra tiles flipped when a player passes
 
@@ -149,7 +150,31 @@
       log: []
     };
     flipTiles(state, START_FLIP);
+    // First-ten-seconds rule: the opening pool must offer a real first
+    // move (a claimable word of 4+ letters), so a new player scores on
+    // turn one instead of staring at unusable letters. Deterministic:
+    // extra flips come from the same seeded deck.
+    while (state.pool.length < OPENING_MAX_POOL && state.deck.length > 0 &&
+           !findClaims(state).some(function (w) { return w.length >= 4; })) {
+      flipTiles(state, 1);
+    }
     return state;
+  }
+
+  // Race state for the scoreboard: points still needed, who leads, and
+  // whether the next big word can end the heist (match point at 80+).
+  function raceInfo(state) {
+    var youToWin = Math.max(0, TARGET_SCORE - state.scores.you);
+    var rivalToWin = Math.max(0, TARGET_SCORE - state.scores.rival);
+    var leader = state.scores.you === state.scores.rival ? null
+      : (state.scores.you > state.scores.rival ? "you" : "rival");
+    return {
+      youToWin: youToWin,
+      rivalToWin: rivalToWin,
+      leader: leader,
+      leadBy: Math.abs(state.scores.you - state.scores.rival),
+      matchPoint: state.scores.you >= 80 || state.scores.rival >= 80
+    };
   }
 
   function flipTiles(state, n) {
@@ -364,6 +389,7 @@
     applyPass: applyPass,
     hasAnyMove: hasAnyMove,
     bestMove: bestMove,
+    raceInfo: raceInfo,
     dictionarySize: DICT.size
   };
 

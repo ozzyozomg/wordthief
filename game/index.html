@@ -13,11 +13,12 @@
     <div class="logo">WORD<span class="gold">THIEF</span><small>STEAL WORDS · WIN THE HEIST</small></div>
     <div class="race" aria-label="Score race to 100">
       <div class="race-row"><span class="who you">YOU</span><div class="bar you"><i id="barYou"></i></div><span class="score you" id="scoreYou">0</span></div>
-      <div class="target">FIRST TO 100 WINS THE HEIST</div>
+      <div class="target" id="raceLine">FIRST TO 100 WINS THE HEIST</div>
       <div class="race-row"><span class="who rival">RIVAL</span><div class="bar rival"><i id="barRival"></i></div><span class="score rival" id="scoreRival">0</span></div>
     </div>
     <div class="badges">
       <span class="badge gold" id="levelBadge">Sneaky Rival</span>
+      <span class="badge learn" id="learnBadge" title="Words learned this heist">📚 <span id="learnedCount">0</span> learned</span>
       <span class="badge" id="streakBadge" title="Daily Heist streak"><span class="flame">🔥</span> <span id="dailyStreak">0</span>-day streak</span>
       <span class="badge" id="modeBadge" hidden>Daily Heist</span>
     </div>
@@ -25,8 +26,10 @@
 
   <div class="rules">
     Tiles flip into the pool. <b>Claim</b> a word from the pool letters — or <span class="steal-word">STEAL</span> a rival word:
-    add pool letters &amp; rearrange it into a <b>longer</b> word (CAT + R → CART). Longer words &amp; rare letters score more. <b>First to 100 wins.</b>
+    add pool letters &amp; rearrange it into a <b>longer</b> word (WINTER + T → WRITTEN). Every word you loot teaches you its meaning. <b>First to 100 wins.</b>
   </div>
+
+  <div class="coach" id="coachBar" role="status"></div>
 
   <div class="board">
     <section class="column you" aria-label="Your words">
@@ -55,6 +58,7 @@
           <button id="passBtn" title="Flip extra tiles and pass the turn">Pass + flip</button>
           <button id="hintBtn" title="Show one possible move">Hint (3)</button>
         </div>
+        <div class="preview" id="movePreview" aria-live="polite"></div>
         <div class="feedback" id="feedback" role="status"></div>
         <div class="menu-row">
           <button id="newBtn">New game</button>
@@ -86,7 +90,8 @@
     <p>You and a rival thief are looting the same vault of letters. Tiles flip into a shared pool, one each turn. <b>First to 100 points wins the heist.</b></p>
     <p><b>1 · Claim.</b> Type (or click) a word of 3+ letters using only pool tiles. It moves to your loot and scores.</p>
     <p><b>2 · Steal — the twist.</b> Take a word from your rival's loot, add at least one pool letter, and rearrange everything into a <b>longer</b> real word. The word becomes yours, the rival loses its points, and you score the new, bigger word.</p>
-    <div class="ex">Rival has <span style="color:var(--rival)">CAT</span> · pool shows <span style="color:var(--gold2)">R</span> · you play <span style="color:var(--you)">CART</span> <span class="arr">→</span> stolen! You +7, rival −4</div>
+    <div class="ex">Rival has <span style="color:var(--rival)">WINTER</span> · pool shows <span style="color:var(--gold2)">T</span> · you play <span style="color:var(--you)">WRITTEN</span> <span class="arr">→</span> stolen! You +22, rival −16 — a 38-point swing</div>
+    <p><b>Learn as you loot.</b> Every word you claim or steal shows its Chinese meaning on its card (PLANET · 行星), the 📚 counter tracks how many words this heist taught you, and the win screen lists them all for review. Stealing is vocabulary practice with a scoreboard.</p>
     <p><b>3 · Score.</b> Longer words pay much more, rare letters (J, Q, X, Z…) add bonus points, and scoring on consecutive turns builds a streak bonus. Steals swing the race twice — your gain plus their loss.</p>
     <table>
       <tr><th>Word length</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10+</th></tr>
@@ -104,6 +109,7 @@
     <div class="win-title" id="winTitle">HEIST <span class="gold">COMPLETE!</span></div>
     <div class="win-score" id="winScore"></div>
     <div class="win-stats" id="winStats"></div>
+    <div class="learned-review" id="learnedReview"></div>
     <p id="winNote" style="text-align:center"></p>
     <div class="close-row">
       <button class="primary" id="againBtn">Play again</button>
@@ -117,6 +123,7 @@
 <div id="bannerHost"></div>
 
 <script src="words.js"></script>
+<script src="gloss.js"></script>
 <script src="engine.js"></script>
 <script src="ai.js"></script>
 <script src="audio.js"></script>
