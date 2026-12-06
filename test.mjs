@@ -148,7 +148,9 @@ console.log("== determinism (daily seed) ==");
 const g1 = WT.createGame({ seed: WT.hashString("wordthief-daily-2026-12-06") });
 const g2 = WT.createGame({ seed: WT.hashString("wordthief-daily-2026-12-06") });
 check("same seed -> same deck & pool", JSON.stringify(g1.deck) === JSON.stringify(g2.deck) && JSON.stringify(g1.pool) === JSON.stringify(g2.pool));
-check("deck has 98-6=92 tiles after opening flip", g1.deck.length === 92 && g1.pool.length === 6);
+check("opening flip deals 8+ tiles and keeps deck+pool at 98",
+  g1.pool.length >= 8 && g1.deck.length + g1.pool.length === 98,
+  "pool=" + g1.pool.length + " deck=" + g1.deck.length);
 const g3 = WT.createGame({ seed: 12345 });
 check("different seed -> different deck", JSON.stringify(g1.deck) !== JSON.stringify(g3.deck));
 
@@ -174,6 +176,35 @@ console.log("== full AI-vs-AI game simulation ==");
     sim.scores.rival === sim.words.rival.reduce((a, e) => a + e.points, 0));
   console.log("   sim result: you " + sim.scores.you + " (" + sim.words.you.length + " words) vs rival " +
     sim.scores.rival + " (" + sim.words.rival.length + " words), winner=" + sim.winner + ", turns=" + guard);
+}
+
+console.log("== v2: opening guarantee, race info, glosses ==");
+{
+  let allPlayable = true;
+  for (let seed = 1; seed <= 60; seed++) {
+    const g = WT.createGame({ seed });
+    if (!WT.findClaims(g).some(w => w.length >= 4)) { allPlayable = false; break; }
+  }
+  check("every opening pool (60 seeds) offers a 4+ letter first claim", allPlayable);
+  const rs = freshState(["R"], ["PLANET"], ["CAT"]);
+  rs.scores.you = 45; rs.scores.rival = 50;
+  const race = WT.raceInfo(rs);
+  check("raceInfo prices the finish (55/50, rival leads by 5)",
+    race.youToWin === 55 && race.rivalToWin === 50 && race.leader === "rival" && race.leadBy === 5 && !race.matchPoint,
+    JSON.stringify(race));
+  rs.scores.you = 88;
+  check("raceInfo flags match point at 80+", WT.raceInfo(rs).matchPoint === true);
+  const GLOSS = require("./game/gloss.js");
+  check("gloss: PLANET/WINTER/WRITTEN/CART all glossed",
+    GLOSS.lookup("PLANET") === "行星" && GLOSS.lookup("WINTER") === "冬天" &&
+    GLOSS.lookup("WRITTEN") === "写好的" && GLOSS.lookup("CART") === "手推车");
+  check("gloss falls back through inflections (cats/walking/tried/children)",
+    GLOSS.lookup("CATS") === "猫" && GLOSS.lookup("WALKING") === "走" &&
+    GLOSS.lookup("JUMPED") === "跳" && GLOSS.lookup("TRIED") === "尝试" &&
+    GLOSS.lookup("CHILDREN") === "孩子们");
+  check("gloss label joins word and meaning; unknown word stays plain",
+    GLOSS.label("SNAKE") === "SNAKE · 蛇" && GLOSS.label("xqz") === "XQZ");
+  check("gloss covers 500+ common words", GLOSS.size >= 500, "size=" + GLOSS.size);
 }
 
 console.log("\n" + passed + " passed, " + failed + " failed");
